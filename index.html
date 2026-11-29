@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html data-page-node-id="fxhHGp10KDSZJbMpmpK1hK" lang="zh-CN"><head data-page-node-id="WtsUwSXwjLoMC5BDyruPYD">
+  <meta data-page-node-id="2rGykt46rntzXAOhQDI5BJ" charset="UTF-8">
+  <meta data-page-node-id="9gXtzoyOFgeK2G4fsK6lyf" name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title data-page-node-id="CCBzZkxncdgwkUv1pPTAaL" data-pnid-children="AIaOGEjcBwrwUGOaFXIsyE">测测你的灵魂对应哪位中国先贤</title>
+  <meta data-page-node-id="nDuypm3CwY4DVpUtdAoXOp" name="description" content="20 道生活化趣题，测出你的灵魂对应哪位先贤：老子、孔子、墨子、孟子、庄子、朱熹、陆九渊或王阳明。">
+  <style data-page-node-id="Dr32QwHIyXZ76c1pEroSCH" data-pnid-children="KTlBMiyHO5x5fTpijoDPyV">
+    /* ============================================================
+     * 主题：宣纸白底 + 墨黑 + 深红 + 闪金 · 高级国风
+     * 字体：宋体
+     * ============================================================ */
+    :root {
+      --ink-bg: #f6f1e6;
+      --ink-card: #fffdf8;
+      --ink-card-deep: #f9f4e8;
+      --ink-border: #e3d8c0;
+      --red-deep: #7e1d18;
+      --red: #9e2b25;
+      --red-bright: #b23a30;
+      --gold: #b08a2e;
+      --gold-bright: #9c7420;
+      --gold-deep: #8a6a1f;
+      --ivory: #2c251d;
+      --ivory-soft: #6a5d4b;
+      --ivory-dim: #98896f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: "SimSun", "宋体", "NSimSun", "FangSong", "STSong", "Noto Serif SC", serif;
+      background:
+        radial-gradient(1100px 560px at 80% -8%, rgba(158, 43, 37, 0.14) 0%, transparent 62%),
+        radial-gradient(900px 520px at -10% 105%, rgba(201, 162, 39, 0.07) 0%, transparent 58%),
+        var(--ink-bg);
+      color: var(--ivory);
+      min-height: 100vh;
+      line-height: 1.8;
+    }
+
+    /* ---------- 背景装饰 ---------- */
+    .bg-deco { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .cloud { position: absolute; border-radius: 50%; }
+    .cloud-1 { width: 44vw; height: 44vw; top: -14vw; left: -12vw;
+      background: radial-gradient(closest-side, rgba(158, 43, 37, 0.10), transparent 70%); }
+    .cloud-2 { width: 50vw; height: 50vw; bottom: -20vw; right: -14vw;
+      background: radial-gradient(closest-side, rgba(201, 162, 39, 0.06), transparent 70%); }
+    .cloud-3 { width: 24vw; height: 24vw; top: 42%; right: -8vw;
+      background: radial-gradient(closest-side, rgba(240, 212, 137, 0.05), transparent 70%); }
+
+    .stage {
+      position: relative; z-index: 1;
+      max-width: 640px; margin: 0 auto;
+      padding: 24px 18px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: screenIn 0.45s ease both; }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-swap { animation: fadeSwap 0.35s ease both; }
+    @keyframes fadeSwap {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- 卡片通用 ---------- */
+    .home-card, .quiz-card, .result-card {
+      background: linear-gradient(165deg, var(--ink-card) 0%, var(--ink-card-deep) 100%);
+      border: 1px solid var(--ink-border);
+      border-radius: 16px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(240, 212, 137, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .home-card::before, .result-card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--gold-bright), var(--red));
+    }
+
+    /* ---------- 首页 ---------- */
+    .home-card { margin-top: 9vh; padding: 46px 30px 36px; text-align: center; }
+
+    .home-seal {
+      display: inline-block;
+      padding: 9px 18px;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      color: var(--gold-bright);
+      font-size: 15px;
+      letter-spacing: 7px;
+      font-weight: 700;
+      margin-bottom: 26px;
+      transform: rotate(-2deg);
+      background: rgba(201, 162, 39, 0.07);
+      box-shadow: 0 0 18px rgba(201, 162, 39, 0.12);
+    }
+
+    .home-title {
+      font-size: clamp(26px, 6vw, 34px);
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1.55;
+      background: linear-gradient(100deg, #f5e2ab 20%, #c9a227 45%, #f0d489 65%, #a8821f 85%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    .home-sub {
+      margin-top: 16px;
+      color: var(--red-bright);
+      font-size: 14px;
+      letter-spacing: 4px;
+    }
+
+    .home-desc {
+      margin: 20px auto 30px;
+      max-width: 30em;
+      color: var(--ivory-soft);
+      font-size: 15px;
+    }
+
+    .home-foot {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--ivory-dim);
+      letter-spacing: 1px;
+    }
+
+    /* ---------- 按钮 ---------- */
+    .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      font-size: 16px;
+      letter-spacing: 3px;
+      padding: 14px 46px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-bright), var(--red-deep));
+      color: #f5e6d4;
+      border: 1px solid rgba(240, 212, 137, 0.35);
+      box-shadow: 0 8px 22px rgba(126, 29, 24, 0.45), inset 0 1px 0 rgba(240, 212, 137, 0.2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(126, 29, 24, 0.55); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ivory-soft);
+      border: 1.5px solid var(--ink-border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+    /* ---------- 答题页 ---------- */
+    .quiz-card { margin-top: 5vh; padding: 26px 22px 22px; }
+
+    .progress-wrap { margin-bottom: 26px; }
+    .progress-track {
+      height: 8px;
+      background: var(--ink-card-deep);
+      border: 1px solid var(--ink-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), var(--gold-bright));
+      box-shadow: 0 0 10px rgba(201, 162, 39, 0.35);
+      transition: width 0.4s ease;
+    }
+    .progress-text {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ivory-dim);
+      letter-spacing: 3px;
+    }
+
+    .q-box { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 22px; }
+    .q-index { flex: none; color: var(--gold); font-weight: 800; font-size: 20px; line-height: 1.6; }
+    .q-text {
+      font-size: clamp(17px, 4.4vw, 20px);
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--ivory);
+    }
+
+    .options { display: flex; flex-direction: column; gap: 13px; }
+    .options[data-locked="1"] .option { pointer-events: none; }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ivory);
+      background: rgba(60, 48, 36, 0.35);
+      border: 1.5px solid var(--ink-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease,
+        background 0.18s ease, box-shadow 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .option:hover { border-color: var(--gold); background: rgba(201, 162, 39, 0.08); transform: translateY(-1px); }
+    .option:active { transform: scale(0.985); }
+
+    .option-letter {
+      flex: none;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700;
+      color: var(--ivory-dim);
+      transition: inherit;
+    }
+
+    .option.selected {
+      border-color: var(--red-bright);
+      background: rgba(158, 43, 37, 0.18);
+      box-shadow: 0 4px 16px rgba(126, 29, 24, 0.4);
+    }
+    .option.selected .option-letter {
+      background: var(--red);
+      border-color: var(--red-bright);
+      color: var(--gold-bright);
+    }
+
+    .btn-back {
+      margin-top: 20px;
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 1px;
+      color: var(--ivory-dim);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+    .btn-back:hover { color: var(--gold-bright); }
+
+    /* ---------- 结果页 ---------- */
+    .result-card { margin-top: 4vh; padding: 34px 24px 28px; }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--ink-border);
+    }
+
+    .result-seal {
+      flex: none;
+      width: 72px; height: 72px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px;
+      font-weight: 800;
+      transform: rotate(-3deg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      border: 1.5px solid rgba(240, 212, 137, 0.4);
+    }
+
+    .result-head-text h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: var(--ivory);
+    }
+    .result-head-text p { font-size: 13.5px; color: var(--ivory-soft); }
+    #r-title { color: var(--gold-bright); font-weight: 600; margin-top: 2px; }
+
+    .result-motto {
+      margin: 24px 0 6px;
+      text-align: center;
+      font-size: clamp(17px, 4.6vw, 20px);
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold-bright);
+    }
+    .result-type {
+      text-align: center;
+      font-size: 13px;
+      color: var(--red-bright);
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .result-section { margin-top: 24px; }
+    .section-title {
+      font-size: 15px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before { content: ""; width: 18px; height: 2px; background: var(--gold); }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--ink-border); }
+    .section-text { font-size: 15px; color: var(--ivory-soft); }
+
+    .result-section.highlight {
+      background: rgba(158, 43, 37, 0.10);
+      border: 1px dashed var(--red-bright);
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+    }
+
+    /* 契合度条形图 */
+    .bars { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .bar-label { flex: none; width: 10.5em; color: var(--ivory-soft); }
+    .bar-row.top .bar-label { color: var(--gold-bright); font-weight: 700; }
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: var(--ink-card-deep);
+      border: 1px solid var(--ink-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: left;
+    }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .bar-pct { flex: none; width: 3em; text-align: right; color: var(--ivory-dim); }
+    .bar-row.top .bar-pct { color: var(--gold-bright); font-weight: 700; }
+
+    .traits { list-style: none; }
+    .traits li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--ivory-soft);
+    }
+    .traits li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0.72em;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      transform: rotate(45deg);
+      box-shadow: 0 0 6px rgba(184, 56, 47, 0.6);
+    }
+
+    /* 能力结构条：标签短、条形略粗，最高项金色高亮 */
+    .abilities .bar-label { width: 4.5em; font-weight: 700; }
+    .abilities .bar-track { height: 12px; }
+    .abilities .bar-pct { width: 3.2em; }
+
+    .result-subtype {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--gold);
+      background: rgba(201, 162, 39, 0.06);
+      border: 1px solid rgba(201, 162, 39, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .result-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .result-actions .btn { width: 100%; }
+
+    .share-hint {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ivory-dim);
+    }
+
+    /* ---------- 响应式 ---------- */
+    @media (min-width: 768px) {
+      .stage { padding: 40px 24px 60px; }
+      .home-card { margin-top: 11vh; padding: 56px 56px 44px; }
+      .quiz-card { padding: 34px 36px 28px; }
+      .result-card { padding: 44px 44px 34px; }
+      .result-head-text h2 { font-size: 32px; }
+    }
+    @media (max-width: 360px) {
+      .option { font-size: 14px; padding: 12px 13px; }
+      .bar-label { width: 8.5em; font-size: 12px; }
+    }
+
+    /* ---------- 墨色装饰（背景大字 + 墨圈） ---------- */
+    .ink-char {
+      position: absolute;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(43, 36, 28, 0.055);
+      user-select: none;
+      pointer-events: none;
+    }
+    .ink-char-1 { font-size: 36vw; top: -7vw; right: -5vw; }
+    .ink-char-2 { font-size: 24vw; bottom: 6vh; left: -6vw; }
+    .ink-char-3 { font-size: 15vw; top: 46%; left: 32%; color: rgba(43, 36, 28, 0.035); }
+
+    .enso {
+      position: absolute;
+      width: 32vw; height: 32vw;
+      left: -11vw; top: 16vh;
+      border-radius: 50%;
+      border: 9px solid rgba(43, 36, 28, 0.05);
+      border-left-color: rgba(43, 36, 28, 0.015);
+      border-bottom-color: rgba(43, 36, 28, 0.035);
+      transform: rotate(-18deg);
+      filter: blur(0.5px);
+      pointer-events: none;
+    }
+    .enso-2 {
+      width: 20vw; height: 20vw;
+      left: auto; right: 6vw; top: auto; bottom: 4vh;
+      border-width: 6px;
+      border-left-color: rgba(43, 36, 28, 0.045);
+      border-bottom-color: rgba(43, 36, 28, 0.02);
+      transform: rotate(140deg);
+    }
+
+    /* 印章式小红点缀 */
+    .ink-stamp {
+      position: absolute;
+      right: 4vw; top: 10vh;
+      width: 34px; height: 34px;
+      border: 2px solid rgba(158, 43, 37, 0.35);
+      border-radius: 6px;
+      color: rgba(158, 43, 37, 0.4);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transform: rotate(6deg);
+      pointer-events: none;
+    }
+
+    /* ---------- 白底主题覆盖 ---------- */
+    .home-card, .quiz-card, .result-card {
+      box-shadow: 0 12px 34px rgba(64, 50, 30, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .home-card::before, .result-card::before {
+      opacity: 0.85;
+    }
+    .home-title {
+      background: linear-gradient(100deg, #93321f 15%, #b03a2e 40%, #a8742a 68%, #7c5a16 90%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .home-seal {
+      box-shadow: 0 0 14px rgba(176, 138, 46, 0.15);
+    }
+    .btn-primary {
+      box-shadow: 0 6px 16px rgba(126, 29, 24, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .option {
+      background: #fbf7ec;
+    }
+    .option:hover {
+      background: #fff;
+    }
+    .option.selected {
+      box-shadow: 0 4px 14px rgba(126, 29, 24, 0.18);
+    }
+    .option.selected .option-letter {
+      color: #f7e3b0;
+    }
+    .progress-fill {
+      box-shadow: none;
+    }
+    .result-seal {
+      box-shadow: 0 6px 16px rgba(64, 50, 30, 0.25);
+      border-color: rgba(158, 43, 37, 0.28);
+    }
+    .traits li::before {
+      box-shadow: none;
+    }
+    .result-section.highlight {
+      background: rgba(158, 43, 37, 0.06);
+    }
+  </style>
+</head>
+<body data-page-node-id="HiAWAVAWzchQ8phJACwUXb">
+
+  <div data-page-node-id="kEJxlagyLOWXhiox9kPdkA" class="bg-deco" aria-hidden="true">
+    <span data-page-node-id="mfDCNpbqQzdiaYAFvQjUMj" class="ink-char ink-char-1">道</span>
+    <span data-page-node-id="ZvluQeCdxykyIIdnDjqFls" class="ink-char ink-char-2">仁</span>
+    <span data-page-node-id="qfpwLTUEh1T2MJ5jzTe6K5" class="ink-char ink-char-3">心</span>
+    <span data-page-node-id="ZqjBiHSiHgpjkZHtV5BhFv" class="enso"></span>
+    <span data-page-node-id="s6awpmbo5U6RqAdtNAk61a" class="enso enso-2"></span>
+    <span data-page-node-id="9E9kxq0ZfTXit3ttjAqOh7" class="ink-stamp">先贤</span>
+    <span data-page-node-id="MOAxkoBkwmZH7HNJ1sYbk0" class="cloud cloud-1"></span>
+    <span data-page-node-id="XAGKr8OEGth92WDUcDzqHa" class="cloud cloud-2"></span>
+    <span data-page-node-id="auQCcQame9RHfLzulUtPCZ" class="cloud cloud-3"></span>
+  </div>
+
+  <main data-page-node-id="EQ3VfI6jaEA5vt3pN3uyyz" class="stage">
+
+    <!-- ============ 首页 ============ -->
+    <section data-page-node-id="64A3EeVC3w6kUvHTECr3IG" id="screen-home" class="screen active">
+      <div data-page-node-id="Qwy7GotiBOumHu1NGPhL2F" class="home-card">
+        <div data-page-node-id="BqgK0eIv9M75eN3dLKqB7A" class="home-seal">灵魂人物志</div>
+        <h1 data-page-node-id="Hr0ljxaSSV1l12tjdRIHD1" class="home-title">测测你的灵魂<br data-page-node-id="9i3qgB99Ri3bSHJkCCKHCE">对应哪位中国先贤</h1>
+        <p data-page-node-id="NZjxUyogqPeyVTohXX0G3k" class="home-sub">二十道趣题 · 八种灵魂底色</p>
+        <p data-page-node-id="JkFnoalwpGUojecfLXJZDr" class="home-desc"> 千年之前，老子、孔子、墨子、孟子、庄子、朱熹、陆九渊、王阳明， 其中一位，或许正与你的灵魂遥遥相认。</p>
+        <button data-page-node-id="FVhraMBX2uUvV9HPdpg2Bf" id="btn-start" class="btn btn-primary">开 始 测 试</button>
+        <p data-page-node-id="1bwojU54PP7tPE2ghTHPfC" class="home-foot">约需 2 分钟 · 趣味测试，非专业心理评估</p>
+      </div>
+    </section>
+
+    <!-- ============ 答题页 ============ -->
+    <section data-page-node-id="cnxKCiUCMUYbFQFNns1rNI" id="screen-quiz" class="screen">
+      <div data-page-node-id="chvhOH4TfQN0oxiRVEbzNp" class="quiz-card">
+        <div data-page-node-id="Tmx5x02BiYuHuXgI30DPQg" class="progress-wrap">
+          <div data-page-node-id="0pCeU9mok6kAO295bwCDB0" class="progress-track"><div data-page-node-id="Q4T45dM7yy2208MUPKib21" id="progress-fill" class="progress-fill"></div></div>
+          <div data-page-node-id="q0zsiavBD7N7eKfVqTvz1r" id="progress-text" class="progress-text">第 1 / 20 题</div>
+        </div>
+        <div data-page-node-id="d4jgCN17yxx75Mfkn4vgco" class="q-box">
+          <span data-page-node-id="FCLoT9KgWBr2E8AnHFks7t" id="q-index" class="q-index">1.</span>
+          <h2 data-page-node-id="kZm7CZAJPbPndFtPMrwPym" id="q-text" class="q-text">加载中…</h2>
+        </div>
+        <div data-page-node-id="ZD127dKcFB1lKaAzGp73Hp" id="options" class="options"></div>
+        <button data-page-node-id="DkqRkX0qS4ipbsMPXnT662" id="btn-back" class="btn-back">← 上一题</button>
+      </div>
+    </section>
+
+    <!-- ============ 结果页 ============ -->
+    <section data-page-node-id="RhoCdagw6Dx3xyaEghAPaD" id="screen-result" class="screen">
+      <div data-page-node-id="puhHHWm3BIJVzRtvaSBq0i" id="result-card" class="result-card">
+        <div data-page-node-id="NGjacyAt7AZVtBFpWifFxz" class="result-head">
+          <div data-page-node-id="GRNQLnePkTYYkg2BgRfx8G" id="r-seal" class="result-seal">道</div>
+          <div data-page-node-id="6RlJMq2B7OXd0GQDtUXCkW" class="result-head-text">
+            <h2 data-page-node-id="oLSBALXJwxOAJHFxpyhvW5" id="r-name">老子</h2>
+            <p data-page-node-id="uwb59Fk1WecgC9y4mkoidu" id="r-era">春秋末期 · 道家</p>
+            <p data-page-node-id="drkK7VLWJScv8ON3dmbj9N" id="r-title">深沉玄默的道家始祖</p>
+          </div>
+        </div>
+
+        <p data-page-node-id="57W7OBy0ckjFTtcLOWUZNH" id="r-motto" class="result-motto"></p>
+        <p data-page-node-id="9PrQE2NTVLuTPr25voF6iA" id="r-type" class="result-type"></p>
+
+        <div data-page-node-id="PXehAe79RpedibF9D25HmQ" class="result-section">
+          <h3 data-page-node-id="tegl6V7QRQ7JHhlXLpo8xt" class="section-title">灵魂契合度</h3>
+          <div data-page-node-id="I3A2pvyYBnqMCcYL5rZ3Wc" id="r-bars" class="bars"></div>
+        </div>
+
+        <div data-page-node-id="ZuyDc6dlf38mRTuGY8uFYT" class="result-section">
+          <h3 data-page-node-id="bIT6ubFHspOr1rLAE5Oagq" class="section-title">性格特点</h3>
+          <ul data-page-node-id="DWcQw3SKGpDbmoTNFYhxE8" id="r-traits" class="traits"></ul>
+        </div>
+
+        <div class="result-section">
+          <h3 class="section-title">你和TA相似的地方</h3>
+          <ul id="r-similar" class="traits"></ul>
+        </div>
+
+        <div class="result-section">
+          <h3 class="section-title">能力结构</h3>
+          <div id="r-abilities" class="bars abilities"></div>
+        </div>
+
+        <div data-page-node-id="AzYKF4DPV3S9v5pzjpcvsF" class="result-section">
+          <h3 data-page-node-id="UJRuVmnznWUzoVG9zCcRod" class="section-title">匹配理由</h3>
+          <p data-page-node-id="SU9kop9iR82Fc1KIdpdzLy" id="r-reason" class="section-text"></p>
+        </div>
+
+        <div data-page-node-id="a0xK79UapsUTN6VbLCvPC4" class="result-section highlight">
+          <h3 data-page-node-id="pcUPlLmDc8vJynrJv6pZ0U" class="section-title">隐藏优势</h3>
+          <p data-page-node-id="WYHM4ea3NB1QVopUWBNodh" id="r-hidden" class="section-text"></p>
+        </div>
+
+        <div data-page-node-id="26beUTc7PVCO1Nm30KABbv" class="result-section">
+          <h3 data-page-node-id="hBj6Mal1ObTuObfGH8JLM8" class="section-title">趣味彩蛋</h3>
+          <p data-page-node-id="qfEV9KBjx2tuA3qqzH8dUu" id="r-easter" class="section-text"></p>
+        </div>
+
+        <div data-page-node-id="1rOzm3Hl6SDLGTodEl6tgu" class="result-subtype">
+          <p data-page-node-id="iUUIgbWmaRE4tdC6E1kr9J" id="r-subtype"></p>
+        </div>
+
+        <div data-page-node-id="qiR0U1RM19wOKajotA1efp" class="result-actions">
+          <button data-page-node-id="2QCpk1Sme7VTu7WZCVK9sp" id="btn-copy" class="btn btn-primary">复 制 我 的 结 果</button>
+          <button data-page-node-id="QIDbB2V2SscYelfHPBJvBs" id="btn-restart" class="btn btn-ghost">重新测试</button>
+        </div>
+        <p data-page-node-id="aRqM3zBx4a7Dcc6eFIv0oD" class="share-hint">截图分享至小红书、朋友圈，召唤好友来对答案～</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script data-page-node-id="N8yjeEffkFz4Z6OaE7oSjV" data-pnid-children="ekLUfDijPNPCQUJzVKzn3r">
+    /* ============================================================
+     * 题库数据（20 题）
+     * 八位先贤：L 老子 / K 孔子 / M 墨子 / Z 孟子
+     *           V 庄子 / X 朱熹 / J 陆九渊 / Y 王阳明
+     * 每位人物在 80 个选项中各出现 10 次；每人有 3 个强特征选项（pts: 2），
+     * 最终按「得分 ÷ 该类型出现次数」归一化，保证概率公平。
+     * ============================================================ */
+    const QUESTIONS = [
+      {
+        q: "待办事项堆积如山时，你的真实状态是：",
+        options: [
+          { t: "X", text: "列清单、排优先级，逐项扎实推进" },
+          { t: "Y", text: "先干起来再说，边干边调整" },
+          { t: "L", text: "船到桥头自然直，先歇会儿再说", pts: 2 },
+          { t: "M", text: "拉上靠谱的人一起干，人多力量大" }
+        ]
+      },
+      {
+        q: "团队里有人摸鱼，你更可能：",
+        options: [
+          { t: "Z", text: "当面直说，不怕得罪人", pts: 2 },
+          { t: "K", text: "私下提醒，给对方留足面子", pts: 2 },
+          { t: "M", text: "默默把 TA 那份也接过来" },
+          { t: "V", text: "各人有各人的活法，随 TA 去" }
+        ]
+      },
+      {
+        q: "好朋友做了你不认同的决定，你会：",
+        options: [
+          { t: "Z", text: "据理力争，必须掰扯清楚" },
+          { t: "K", text: "委婉表达看法，点到为止" },
+          { t: "V", text: "尊重祝福，每个人都有自己的路" },
+          { t: "J", text: "直接支持，相信 TA 的判断" }
+        ]
+      },
+      {
+        q: "你的消费观更接近：",
+        options: [
+          { t: "M", text: "实用至上，拒绝一切浪费", pts: 2 },
+          { t: "J", text: "喜欢就是最好的理由，心动就买" },
+          { t: "V", text: "视金钱如浮云，够用就好" },
+          { t: "X", text: "严格规划，每一笔都心中有数" }
+        ]
+      },
+      {
+        q: "被当众批评时，你的真实反应是：",
+        options: [
+          { t: "K", text: "有则改之，无则加勉" },
+          { t: "Z", text: "心里不服，也要当场争辩清楚" },
+          { t: "L", text: "不往心里去，让话随风散掉" },
+          { t: "X", text: "认真复盘，把教训记进改进清单", pts: 2 }
+        ]
+      },
+      {
+        q: "学习或吸收新东西时，你的方式是：",
+        options: [
+          { t: "X", text: "制定系统计划，循序渐进", pts: 2 },
+          { t: "J", text: "直击核心，先抓最关键的问题", pts: 2 },
+          { t: "V", text: "兴趣驱动，想学什么学什么" },
+          { t: "Y", text: "学以致用，学了马上实践", pts: 2 }
+        ]
+      },
+      {
+        q: "计划突然被打乱，你会：",
+        options: [
+          { t: "X", text: "重新规划，稳住自己的节奏" },
+          { t: "V", text: "随遇而安，也许会有新风景" },
+          { t: "Y", text: "快速调整，立刻行动补救" },
+          { t: "L", text: "淡定，天塌下来先睡一觉" }
+        ]
+      },
+      {
+        q: "你更受不了哪种人：",
+        options: [
+          { t: "Y", text: "光说不练、满嘴空谈的人", pts: 2 },
+          { t: "V", text: "钻牛角尖、不知变通的人" },
+          { t: "Z", text: "没有原则底线的人" },
+          { t: "X", text: "马虎大意、不靠谱的人" }
+        ]
+      },
+      {
+        q: "深夜独处复盘时，你更像：",
+        options: [
+          { t: "Y", text: "检视今天的行为有没有对准目标" },
+          { t: "J", text: "安静下来，倾听内心真实的声音" },
+          { t: "X", text: "总结得失，逐条查漏补缺" },
+          { t: "L", text: "坦然接纳，不再纠结" }
+        ]
+      },
+      {
+        q: "你的说话风格更接近：",
+        options: [
+          { t: "K", text: "温和有礼，让人如沐春风" },
+          { t: "Z", text: "观点犀利，锋芒藏不住" },
+          { t: "J", text: "简单直接，一针见血" },
+          { t: "L", text: "言简意赅，话不多但句句有分量", pts: 2 }
+        ]
+      },
+      {
+        q: "面对权威或大人物，你会：",
+        options: [
+          { t: "Z", text: "不卑不亢，讲道理讲原则", pts: 2 },
+          { t: "K", text: "彬彬有礼，但绝不失风骨" },
+          { t: "V", text: "平等看待，无所谓身份高低" },
+          { t: "M", text: "做好本分，不刻意迎合" }
+        ]
+      },
+      {
+        q: "你理想中的生活方式是：",
+        options: [
+          { t: "L", text: "简朴宁静，返璞归真" },
+          { t: "K", text: "热闹充实，身边有人有温度", pts: 2 },
+          { t: "M", text: "素淡朴素，把日子过得扎实" },
+          { t: "V", text: "自由自在，不被规则束缚", pts: 2 }
+        ]
+      },
+      {
+        q: "看到有人遇到困难需要帮助，你会：",
+        options: [
+          { t: "M", text: "默默伸出援手，不求回报", pts: 2 },
+          { t: "Y", text: "立刻行动起来，能帮多少帮多少" },
+          { t: "X", text: "冷静分析原因，给出长远的建议" },
+          { t: "Z", text: "为 TA 仗义执言，讨个公道" }
+        ]
+      },
+      {
+        q: "面对“内卷”和竞争，你的态度是：",
+        options: [
+          { t: "L", text: "不参与，按自己的节奏走" },
+          { t: "M", text: "拒绝无意义的消耗，效率至上" },
+          { t: "J", text: "该努力时努力，但绝不违背本心" },
+          { t: "Y", text: "事上磨练，用实力说话", pts: 2 }
+        ]
+      },
+      {
+        q: "你的抗压能力更多来自：",
+        options: [
+          { t: "J", text: "内心笃定的信念感" },
+          { t: "X", text: "长期的自律与充分准备" },
+          { t: "L", text: "想得开、不较劲的心态" },
+          { t: "Y", text: "现实的历练，越挫越勇" }
+        ]
+      },
+      {
+        q: "团队决策意见不合时，你会：",
+        options: [
+          { t: "M", text: "用事实和逻辑说话，讲实证" },
+          { t: "K", text: "整合各方意见，求同存异" },
+          { t: "J", text: "相信自己的判断，果断拍板", pts: 2 },
+          { t: "Z", text: "谁有理听谁的，愿意争出结果" }
+        ]
+      },
+      {
+        q: "你更欣赏哪种人：",
+        options: [
+          { t: "M", text: "严于律己、说到做到" },
+          { t: "K", text: "温柔而坚定、有力量" },
+          { t: "Z", text: "敢于对抗不公的勇者" },
+          { t: "J", text: "自信笃定，永远相信自己的判断" }
+        ]
+      },
+      {
+        q: "对于名声与地位，你的看法是：",
+        options: [
+          { t: "V", text: "无所谓，不如内心的自由重要", pts: 2 },
+          { t: "L", text: "顺其自然，该来的总会来" },
+          { t: "K", text: "认真对待，荣誉意味着责任" },
+          { t: "Y", text: "用它成就更大的事才有价值" }
+        ]
+      },
+      {
+        q: "下面哪句话最能代表你的信条：",
+        options: [
+          { t: "K", text: "知其不可而为之", pts: 2 },
+          { t: "M", text: "为义可以赴汤蹈火，死不旋踵", pts: 2 },
+          { t: "Z", text: "舍生取义，宁折不弯", pts: 2 },
+          { t: "L", text: "上善若水，柔弱胜刚强", pts: 2 }
+        ]
+      },
+      {
+        q: "二十年后的你，最希望成为：",
+        options: [
+          { t: "X", text: "某个领域公认的权威专家", pts: 2 },
+          { t: "V", text: "依然自由，灵魂轻盈的人", pts: 2 },
+          { t: "Y", text: "做成了几件真正有价值的事" },
+          { t: "J", text: "内心澄明，活得通透自在", pts: 2 }
+        ]
+      }
+    ];
+
+    /* ============================================================
+     * 八位先贤结果档案（人物特点与专属主题色源自《历史人物》文档）
+     * ============================================================ */
+    const RESULTS = {
+      L: {
+        key: "L",
+        name: "老子",
+        era: "春秋末期 · 道家创始人",
+        title: "深沉玄默的道家始祖",
+        typeLabel: "玄黑灵魂",
+        sealText: "老",
+        color: "#2B2B2B",
+        lightSeal: false,
+        motto: "不争，是因为你要的从来不在争里。",
+        traits: [
+          "深沉玄默，淡泊名利，不喜张扬",
+          "洞察世事，懂得以柔克刚",
+          "知足知止，深知“功成身退，天之道也”",
+          "超然物外，内心自有一方天地"
+        ],
+        reason: "从你的选择看：你遇事不硬碰，习惯顺其自然、按自己的节奏走；面对竞争与纷扰，你的第一反应是“不参与、不较劲”。这种以退为进、无为而无不为的处世底色，正与老子“上善若水”“不争而善胜”的智慧遥相呼应。",
+        hidden: "你的“慢”常被误解为消极，其实那是“无为而无不为”的战略定力——在所有人内卷时，你早已看清哪些事根本不值得卷。",
+        easter: "孔子曾专程向老子问礼，得到的临别赠言是“去掉你的骄气与多欲”——两位圣人同框，一位被上了一课，这一课流传了两千五百年。",
+        similar: [
+          "遇事不硬碰，习惯退一步看全局——「上善若水」的柔，你天生就有",
+          "对内卷式竞争提不起劲，更想按自己的节奏走",
+          "看人看事总比别人透一层，很多事你早就想明白了",
+          "物欲不高，够用就好，内心的安宁比拥有更重要"
+        ],
+        abilities: [
+          { n: "洞察力", v: 96 },
+          { n: "行动力", v: 58 },
+          { n: "共情力", v: 76 },
+          { n: "创造力", v: 86 },
+          { n: "坚韧度", v: 84 }
+        ],
+        shareLine: "上善若水，水善利万物而不争"
+      },
+      K: {
+        key: "K",
+        name: "孔子",
+        era: "春秋末期 · 儒家创始人",
+        title: "万世师表的至圣先师",
+        typeLabel: "玉白灵魂",
+        sealText: "孔",
+        color: "#E8E4D8",
+        lightSeal: true,
+        motto: "温柔从来不是软弱，是一种更难的力量。",
+        traits: [
+          "温良恭俭让，让人如沐春风",
+          "执着于理想，知其不可而为之",
+          "克己复礼，推己及人",
+          "自带幽默感，挫折之后依然热爱"
+        ],
+        reason: "从你的选择看：你待人温和有礼，冲突面前习惯先留余地、求同存异；被批评时能“有则改之”，对荣誉与责任看得认真。这种温润而坚定、体贴而有原则的人格，正合孔子“文质彬彬，然后君子”的气象。",
+        hidden: "你以为自己的“好脾气”是妥协，其实那是最难修炼的中庸——既不伤人，也从不丢掉立场，这在任何时代都是稀缺品。",
+        easter: "孔子被困于郑国时与弟子走散，被人形容“累累若丧家之狗”，他听后不仅不恼，还笑着承认：“然哉！然哉！”——史上最豁达的自嘲现场。",
+        similar: [
+          "待人温和有礼，永远先给对方留足体面",
+          "认准的事会坚持到底，哪怕全世界都说不可能",
+          "被批评被误解，气完还是能笑着复盘「有则改之」",
+          "朋友有难必到场，重情重义写在骨子里"
+        ],
+        abilities: [
+          { n: "洞察力", v: 84 },
+          { n: "行动力", v: 80 },
+          { n: "共情力", v: 96 },
+          { n: "创造力", v: 76 },
+          { n: "坚韧度", v: 90 }
+        ],
+        shareLine: "三军可夺帅也，匹夫不可夺志也"
+      },
+      M: {
+        key: "M",
+        name: "墨子",
+        era: "战国初期 · 墨家创始人",
+        title: "摩顶放踵的平民圣人",
+        typeLabel: "麻灰灵魂",
+        sealText: "墨",
+        color: "#8B8682",
+        lightSeal: false,
+        motto: "少说漂亮话，多做实在事。",
+        traits: [
+          "刻苦俭朴，严于律己",
+          "身体力行，说到做到",
+          "兼爱非攻，自带侠义精神",
+          "注重逻辑与实证，反对空谈"
+        ],
+        reason: "从你的选择看：你消费讲实用、反对浪费，帮人时默默出手不求回报，讨论问题习惯拿事实和逻辑说话。这种务实、克制、行动先于言辞的特质，正合墨子“节用”“兼爱”“摩顶放踵利天下而为之”的精神。",
+        hidden: "你的低调朴实常被低估，但墨家式的可靠恰恰是团队里最硬的底牌——话不多，事必成，这才是别人真正敢托付的人。",
+        easter: "听说楚国要攻打宋国，墨子连夜赶路十天十夜前去劝阻，脚磨破了就撕下衣裳裹脚继续走——史上最早的“极限驰援”，一晚上改变一场战争。",
+        similar: [
+          "答应的事一定办到，是朋友圈公认的靠谱担当",
+          "消费实用至上，最见不得铺张浪费",
+          "帮人不爱声张，默默把事办妥才踏实",
+          "讨论问题只认事实和逻辑，空谈让你脚趾抠地"
+        ],
+        abilities: [
+          { n: "洞察力", v: 76 },
+          { n: "行动力", v: 96 },
+          { n: "共情力", v: 86 },
+          { n: "创造力", v: 70 },
+          { n: "坚韧度", v: 96 }
+        ],
+        shareLine: "摩顶放踵利天下，为之"
+      },
+      Z: {
+        key: "Z",
+        name: "孟子",
+        era: "战国时期 · 儒家亚圣",
+        title: "浩然正气的辩论宗师",
+        typeLabel: "赤红灵魂",
+        sealText: "孟",
+        color: "#DC143C",
+        lightSeal: false,
+        motto: "富贵不能淫，贫贱不能移，威武不能屈。",
+        traits: [
+          "刚直不阿，锋芒毕露",
+          "不畏权贵，气势磅礴",
+          "重义轻利，关键时刻敢舍",
+          "道德勇气十足，好辩而善辩"
+        ],
+        reason: "从你的选择看：遇到不公你敢当面直说，面对权势你坚持讲原则，信条里写着“舍生取义、宁折不弯”。这种以道德勇气对抗强权、锋芒毕露却行得正的底色，正是孟子“浩然之气，至大至刚”的写照。",
+        hidden: "你的“冲”不是莽撞，而是有原则的锋芒——所有敢对不合理说“不”的人，都在替沉默的大多数试探边界。",
+        easter: "孟子谈见大人物的秘诀只有五个字：“说大人，则藐之。”先在心里藐视他，再从容开口——两千年前最强反内耗宣言。",
+        similar: [
+          "遇到不合理的事，你往往是第一个说「不」的人",
+          "对权势头衔天然免疫，只认道理不认人",
+          "朋友受委屈，你比 TA 本人还气愤",
+          "大是大非面前敢下重判断，宁折不弯"
+        ],
+        abilities: [
+          { n: "洞察力", v: 80 },
+          { n: "行动力", v: 86 },
+          { n: "共情力", v: 70 },
+          { n: "创造力", v: 80 },
+          { n: "坚韧度", v: 92 }
+        ],
+        shareLine: "吾善养吾浩然之气"
+      },
+      V: {
+        key: "V",
+        name: "庄子",
+        era: "战国时期 · 道家",
+        title: "逍遥人间的浪漫哲人",
+        typeLabel: "天青灵魂",
+        sealText: "庄",
+        color: "#87CEEB",
+        lightSeal: true,
+        motto: "不为外物所役，才是真正的自由。",
+        traits: [
+          "旷达不羁，诙谐幽默",
+          "想象力丰富，视角永远与众不同",
+          "看透世俗规则，追求心灵自由",
+          "超脱功利，情绪极其稳定"
+        ],
+        reason: "从你的选择看：你对名利地位看得淡，被计划打乱也能随遇而安，理想生活是自由自在、不被规则束缚。这种旷达诙谐、视外物如浮云的底色，正合庄子“逍遥游”“知其不可奈何而安之若命”的境界。",
+        hidden: "你的“无所谓”不是躺平，而是早早想通了什么是真正值得——在这个人人紧绷的时代，松弛感本身就是一种顶级能力。",
+        easter: "楚王派使者重金请庄子出任宰相，他指着泥塘里的乌龟说：我宁愿在泥里快活地拖着尾巴——史上最优雅的“已读不回”。",
+        similar: [
+          "计划被打乱也不慌，总能随遇而安",
+          "看问题角度清奇，脑洞常让朋友跟不上",
+          "对名利的态度是「能有最好，没有也行」",
+          "情绪稳定如湖面，别人焦虑的事你看得开"
+        ],
+        abilities: [
+          { n: "洞察力", v: 92 },
+          { n: "行动力", v: 56 },
+          { n: "共情力", v: 76 },
+          { n: "创造力", v: 96 },
+          { n: "坚韧度", v: 86 }
+        ],
+        shareLine: "北冥有鱼，其名为鲲"
+      },
+      X: {
+        key: "X",
+        name: "朱熹",
+        era: "南宋 · 理学集大成者",
+        title: "一丝不苟的百科全书",
+        typeLabel: "靛青灵魂",
+        sealText: "朱",
+        color: "#4B0082",
+        lightSeal: false,
+        motto: "所谓天才，不过是把每一步都走得扎实。",
+        traits: [
+          "严谨笃实，勤奋刻苦",
+          "注重细节，逻辑严密",
+          "循序渐进，博学笃行",
+          "有原则有底线，对自己要求极高"
+        ],
+        reason: "从你的选择看：你做计划讲系统、消费讲规划，被批评后会认真复盘并逐条改进，向往成为某个领域公认的权威。这种一丝不苟、循序渐进、用体系思维看待世界的特质，正合朱熹“格物致知”“博学笃行”的功夫路数。",
+        hidden: "你的“较真”常被嫌刻板，但精密与秩序恰是你最深的护城河——别人靠灵感，你靠体系，而体系从不背叛人。",
+        easter: "朱熹的《四书章句集注》成为后世科举的标准教材——相当于他一个人给之后六百年的考生，出了一整套必考书目。",
+        similar: [
+          "做事讲章法，列清单、排优先级是本能",
+          "学东西刨根问底，不弄明白睡不着觉",
+          "对自己要求极高，复盘时比谁都狠",
+          "相信日拱一卒，勤勉是你最信赖的天赋"
+        ],
+        abilities: [
+          { n: "洞察力", v: 82 },
+          { n: "行动力", v: 86 },
+          { n: "共情力", v: 62 },
+          { n: "创造力", v: 78 },
+          { n: "坚韧度", v: 92 }
+        ],
+        shareLine: "问渠那得清如许，为有源头活水来"
+      },
+      J: {
+        key: "J",
+        name: "陆九渊",
+        era: "南宋 · 心学开创者",
+        title: "直指本心的心学先声",
+        typeLabel: "明黄灵魂",
+        sealText: "陆",
+        color: "#FFD700",
+        lightSeal: true,
+        motto: "先立乎其大者——想清楚你是谁，比努力更重要。",
+        traits: [
+          "豪迈洒脱，自信果敢",
+          "直言不讳，富有感染力",
+          "简易直接，最烦绕弯子",
+          "相信直觉与本心的力量"
+        ],
+        reason: "从你的选择看：你抓问题直击核心，做决定相信自己的判断，消费凭心动、欣赏够自信的人。这种简易直接、当下即是、永远先问本心的特质，正合陆九渊“心即理”“发明本心”的心学气魄。",
+        hidden: "你的“跟着感觉走”不是草率，而是一种被低估的天赋——你早已在无数次自我叩问中校准过方向，直觉只是它的快捷方式。",
+        easter: "鹅湖之会上，陆九渊与朱熹当众论战，一句“易简工夫终久大，支离事业竟浮沉”怼得对方连连摇头——史上最著名的学术对线现场。",
+        similar: [
+          "抓问题直击核心，几句话就能说到点上",
+          "做决定相信自己第一判断，几乎不内耗",
+          "最烦绕弯子，有话直说、简单直接",
+          "欣赏内心强大的人，自己也在修炼这份笃定"
+        ],
+        abilities: [
+          { n: "洞察力", v: 90 },
+          { n: "行动力", v: 80 },
+          { n: "共情力", v: 74 },
+          { n: "创造力", v: 86 },
+          { n: "坚韧度", v: 78 }
+        ],
+        shareLine: "宇宙便是吾心，吾心即是宇宙"
+      },
+      Y: {
+        key: "Y",
+        name: "王阳明",
+        era: "明代 · 心学集大成者",
+        title: "文武双全的传奇完人",
+        typeLabel: "紫阳灵魂",
+        sealText: "王",
+        color: "#8A2BE2",
+        lightSeal: false,
+        motto: "知道做不到，等于不知道。",
+        traits: [
+          "文武双全，临危不乱",
+          "坚韧不拔，屡挫屡起",
+          "知行合一，反对空谈",
+          "事功精神，用行动说话"
+        ],
+        reason: "从你的选择看：你遇事先干起来再调整，学了就立刻实践，抗压力来自现实的历练且越挫越勇，最瞧不上光说不练的人。这种在事上磨练、以行动验证所知的特质，正合王阳明“知行合一”“致良知”的功夫。",
+        hidden: "你的“先干了再说”不是鲁莽——你不是不等想清楚，而是坚信想清楚的最佳方式就是去做，这正是知行合一的直觉版本。",
+        easter: "王阳明被贬到贵州龙场，在石棺中悟出大道；多年后更用兵如神平定宁王之乱——被贬越惨，开挂越强，史上最强“绝地翻盘”。",
+        similar: [
+          "学了就上手练，坚信「去做」才算真懂",
+          "压力越大的场合，你反而越冷静",
+          "摔了跟头不抱怨，爬起来接着走",
+          "最瞧不上光说不练的人，行动是你的名片"
+        ],
+        abilities: [
+          { n: "洞察力", v: 88 },
+          { n: "行动力", v: 96 },
+          { n: "共情力", v: 76 },
+          { n: "创造力", v: 90 },
+          { n: "坚韧度", v: 96 }
+        ],
+        shareLine: "此心光明，亦复何言"
+      }
+    };
+
+    const TYPE_ORDER = ["L", "K", "M", "Z", "V", "X", "J", "Y"];
+    const TYPE_LABELS = {
+      L: "玄黑 · 老子 · 深沉超然",
+      K: "玉白 · 孔子 · 温润坚定",
+      M: "麻灰 · 墨子 · 务实侠义",
+      Z: "赤红 · 孟子 · 刚烈正气",
+      V: "天青 · 庄子 · 旷达自由",
+      X: "靛青 · 朱熹 · 严谨笃实",
+      J: "明黄 · 陆九渊 · 简易自信",
+      Y: "紫阳 · 王阳明 · 知行合一"
+    };
+
+    /* ============================================================
+     * 主逻辑：首页 → 逐题作答 → 归一化评分 → 结果页 → 重新测试
+     * ============================================================ */
+    (function () {
+      "use strict";
+
+      if (typeof QUESTIONS === "undefined" || typeof RESULTS === "undefined" ||
+          typeof TYPE_ORDER === "undefined" || typeof TYPE_LABELS === "undefined") {
+        throw new Error("题库或结果数据加载失败");
+      }
+
+      var state = { index: 0, answers: [], resultKey: null, scores: null };
+
+      var screens = {
+        home: document.getElementById("screen-home"),
+        quiz: document.getElementById("screen-quiz"),
+        result: document.getElementById("screen-result")
+      };
+
+      var elProgressFill = document.getElementById("progress-fill");
+      var elProgressText = document.getElementById("progress-text");
+      var elQIndex = document.getElementById("q-index");
+      var elQText = document.getElementById("q-text");
+      var elOptions = document.getElementById("options");
+      var elBtnBack = document.getElementById("btn-back");
+
+      var elSeal = document.getElementById("r-seal");
+      var elName = document.getElementById("r-name");
+      var elEra = document.getElementById("r-era");
+      var elTitle = document.getElementById("r-title");
+      var elType = document.getElementById("r-type");
+      var elMotto = document.getElementById("r-motto");
+      var elBars = document.getElementById("r-bars");
+      var elTraits = document.getElementById("r-traits");
+      var elSimilar = document.getElementById("r-similar");
+      var elAbilities = document.getElementById("r-abilities");
+      var elReason = document.getElementById("r-reason");
+      var elHidden = document.getElementById("r-hidden");
+      var elEaster = document.getElementById("r-easter");
+      var elSubType = document.getElementById("r-subtype");
+      var elBtnCopy = document.getElementById("btn-copy");
+      var elBtnRestart = document.getElementById("btn-restart");
+
+      function showScreen(name) {
+        Object.keys(screens).forEach(function (k) {
+          screens[k].classList.toggle("active", k === name);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      // 归一化评分：得分 ÷ 该类型在全部选项中的出现次数
+      function computeScores(answers) {
+        var raw = {}, count = {}, ratio = {};
+        TYPE_ORDER.forEach(function (t) { raw[t] = 0; count[t] = 0; ratio[t] = 0; });
+        QUESTIONS.forEach(function (question, qi) {
+          question.options.forEach(function (opt) {
+            count[opt.t] += 1;
+            if (answers[qi] === opt.t) raw[opt.t] += (opt.pts || 1);
+          });
+        });
+        TYPE_ORDER.forEach(function (t) {
+          ratio[t] = count[t] > 0 ? raw[t] / count[t] : 0;
+        });
+        return { raw: raw, count: count, ratio: ratio };
+      }
+
+      // 稳定哈希（FNV-1a）：平局时按答案集合生成可复现的伪随机裁决，
+      // 避免固定顺序偏向排在前面的类型
+      function stableHash(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+      }
+
+      function pickResult(scores, answers) {
+        var key = (answers || []).join("");
+        var order = TYPE_ORDER.slice().sort(function (a, b) {
+          var d = scores.ratio[b] - scores.ratio[a];
+          if (d !== 0) return d;
+          d = scores.raw[b] - scores.raw[a];
+          if (d !== 0) return d;
+          return stableHash(key + a) - stableHash(key + b);
+        });
+        return { primary: order[0], secondary: order[1], ranking: order };
+      }
+
+      function renderQuestion() {
+        var i = state.index;
+        var item = QUESTIONS[i];
+        var total = QUESTIONS.length;
+
+        elProgressFill.style.width = (i / total) * 100 + "%";
+        elProgressText.textContent = "第 " + (i + 1) + " / " + total + " 题";
+        elQIndex.textContent = (i + 1) + ".";
+        elQText.textContent = item.q;
+        elBtnBack.style.visibility = i === 0 ? "hidden" : "visible";
+
+        elOptions.classList.remove("fade-swap");
+        void elOptions.offsetWidth;
+        elOptions.classList.add("fade-swap");
+
+        elOptions.innerHTML = "";
+        var letters = ["A", "B", "C", "D"];
+        item.options.forEach(function (opt, oi) {
+          var btn = document.createElement("button");
+          btn.className = "option";
+          btn.type = "button";
+          btn.innerHTML =
+            '<span class="option-letter">' + letters[oi] + "</span>" +
+            '<span class="option-text">' + escapeHtml(opt.text) + "</span>";
+          btn.addEventListener("click", function () { selectOption(btn, opt.t); });
+          elOptions.appendChild(btn);
+        });
+      }
+
+      function selectOption(btn, type) {
+        if (elOptions.dataset.locked === "1") return;
+        elOptions.dataset.locked = "1";
+
+        Array.prototype.forEach.call(elOptions.children, function (c) {
+          c.classList.remove("selected");
+        });
+        btn.classList.add("selected");
+        state.answers[state.index] = type;
+
+        elProgressFill.style.width =
+          ((state.index + 1) / QUESTIONS.length) * 100 + "%";
+
+        setTimeout(function () {
+          elOptions.dataset.locked = "0";
+          if (state.index < QUESTIONS.length - 1) {
+            state.index += 1;
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        }, 320);
+      }
+
+      function goPrev() {
+        if (state.index === 0) return;
+        state.index -= 1;
+        renderQuestion();
+      }
+
+      function finishQuiz() {
+        var scores = computeScores(state.answers);
+        var picked = pickResult(scores, state.answers);
+        state.scores = scores;
+        state.resultKey = picked.primary;
+        renderResult(picked);
+        showScreen("result");
+      }
+
+      function renderResult(picked) {
+        var r = RESULTS[picked.primary];
+        var sub = RESULTS[picked.secondary];
+
+        elSeal.textContent = r.sealText;
+        elSeal.style.background = r.color;
+        elSeal.style.color = r.lightSeal ? "#1c1610" : "#f5e6d4";
+        elName.textContent = r.name;
+        elEra.textContent = r.era;
+        elTitle.textContent = r.title;
+        elType.textContent = "你的灵魂类型：" + r.typeLabel;
+        elMotto.textContent = "「" + r.motto + "」";
+
+        elBars.innerHTML = "";
+        picked.ranking.forEach(function (t) {
+          var pct = Math.round(state.scores.ratio[t] * 100);
+          var row = document.createElement("div");
+          row.className = "bar-row" + (t === picked.primary ? " top" : "");
+          row.innerHTML =
+            '<span class="bar-label">' + escapeHtml(TYPE_LABELS[t]) + "</span>" +
+            '<span class="bar-track"><span class="bar-fill" style="width:' +
+            pct + '%;background:' + RESULTS[t].color + '"></span></span>' +
+            '<span class="bar-pct">' + pct + "%</span>";
+          elBars.appendChild(row);
+        });
+
+        elTraits.innerHTML = r.traits
+          .map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; })
+          .join("");
+
+        elSimilar.innerHTML = (r.similar || [])
+          .map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; })
+          .join("");
+
+        // 能力结构：按数值降序排列，最高项金色高亮，条色用人物主题色
+        elAbilities.innerHTML = "";
+        (r.abilities || []).slice().sort(function (a, b) { return b.v - a.v; })
+          .forEach(function (a, idx) {
+            var row = document.createElement("div");
+            row.className = "bar-row" + (idx === 0 ? " top" : "");
+            row.innerHTML =
+              '<span class="bar-label">' + escapeHtml(a.n) + "</span>" +
+              '<span class="bar-track"><span class="bar-fill" style="width:' +
+              a.v + '%;background:' + r.color + '"></span></span>' +
+              '<span class="bar-pct">' + a.v + "%</span>";
+            elAbilities.appendChild(row);
+          });
+
+        elReason.textContent = r.reason;
+        elHidden.textContent = r.hidden;
+        elEaster.textContent = r.easter;
+        elSubType.textContent =
+          "灵魂副型：" + sub.typeLabel + " —— " + sub.motto;
+
+        var card = document.getElementById("result-card");
+        card.classList.remove("fade-swap");
+        void card.offsetWidth;
+        card.classList.add("fade-swap");
+      }
+
+      function buildShareText() {
+        var r = RESULTS[state.resultKey];
+        var sub = RESULTS[pickResult(state.scores, state.answers).secondary];
+        var pct = Math.round(state.scores.ratio[r.key] * 100);
+        return "我在《测测你的灵魂对应哪位中国先贤》里测出了【" +
+          r.name + " · " + r.title + "】\n灵魂契合度 " + pct + "%｜灵魂副型：" +
+          sub.typeLabel + "\n专属文案：" + r.motto +
+          "\n快来看看你的灵魂对应哪位先贤～";
+      }
+
+      function copyShare() {
+        var text = buildShareText();
+        function done() {
+          elBtnCopy.textContent = "✓ 已复制，去粘贴分享吧";
+          setTimeout(function () {
+            elBtnCopy.textContent = "复 制 我 的 结 果";
+          }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { /* 忽略 */ }
+        document.body.removeChild(ta);
+      }
+
+      function restart() {
+        state.index = 0;
+        state.answers = [];
+        state.resultKey = null;
+        state.scores = null;
+        showScreen("home");
+      }
+
+      document.getElementById("btn-start").addEventListener("click", function () {
+        state.index = 0;
+        state.answers = [];
+        renderQuestion();
+        showScreen("quiz");
+      });
+
+      elBtnBack.addEventListener("click", goPrev);
+      elBtnCopy.addEventListener("click", copyShare);
+      elBtnRestart.addEventListener("click", restart);
+    })();
+  </script>
+
+
+</body></html>
